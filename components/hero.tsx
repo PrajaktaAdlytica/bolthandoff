@@ -76,7 +76,7 @@ export function Hero() {
         scrollTrigger: {
           trigger: section,
           pin: stage.current,
-          start: () => `top ${document.querySelector<HTMLElement>(".cinematic-header")?.offsetHeight ?? 80}px`,
+          start: () => `top ${document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 70}px`,
           end: () => `+=${Math.round(window.innerHeight * 0.96)}`,
           scrub: true,
           anticipatePin: 1,

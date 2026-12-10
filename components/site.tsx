@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/branding";
-import { CinematicHeader } from "@/components/cinematic-header";
 import { products } from "@/lib/content";
 
 export function ButtonLink({ href, children, variant = "primary", icon = true }: { href: string; children: ReactNode; variant?: "primary" | "outline" | "dark" | "light"; icon?: boolean }) {
@@ -19,10 +18,6 @@ const nav = [
 
 export function Header() {
   const pathname = usePathname();
-  return pathname === "/" ? <CinematicHeader /> : <StandardHeader pathname={pathname} />;
-}
-
-function StandardHeader({ pathname }: { pathname: string }) {
   const desktop = useRef<HTMLDetailsElement>(null);
   const mobile = useRef<HTMLDetailsElement>(null);
   function closeMenus() {

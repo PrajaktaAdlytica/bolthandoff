@@ -2,6 +2,7 @@
 @font-face {font-family:Instrument Sans;src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400;font-display:swap}
 
 :root {
+  --site-header-height:70px;
   --cream:#f5ebd7; --paper:#fcf5e6; --oat:#e9ddc2; --ochre:#c9973e;
   --terra:#b85c38; --clay:#8d422a; --olive:#7a8450; --moss:#e3e4cc;
   --ink:#292c1f; --dark:#24271b; --dark-muted:#cad0b1; --soft:#665d4a;
@@ -74,7 +75,7 @@ section[id] {scroll-margin-top:68px}
 .status-dot {width:8px;height:8px;border-radius:50%;background:#7a8450;box-shadow:0 0 0 4px #7a845034}
 
 .site-header {position:sticky;top:0;z-index:20;background:#f5ebd7f5;border-bottom:1px solid #d2c2a1;backdrop-filter:blur(13px)}
-.header-inner {min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:17px}
+.header-inner {min-height:var(--site-header-height);display:flex;align-items:center;justify-content:space-between;gap:17px}
 .reading-progress {position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none}
 .reading-progress span {display:block;height:100%;transform:scaleX(0);transform-origin:left;background:#99722b}
 .brand {display:inline-flex;align-items:center;width:192px;max-width:100%;line-height:1}
@@ -449,7 +450,8 @@ input[type=checkbox] {accent-color:#49552c;flex-shrink:0;width:16px;height:16px}
   .desktop-nav {display:none}
   .mobile-nav {display:block}
   .header-actions {margin-left:auto}
-  .header-inner {min-height:62px;gap:10px}
+  :root {--site-header-height:62px}
+  .header-inner {gap:10px}
   .brand {width:175px}
   .evidence-layout,.pilot-grid {gap:24px}
   .evidence-copy h2 {font-size:clamp(45px,6.3vw,69px)}

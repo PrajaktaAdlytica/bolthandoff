@@ -1,14 +1,14 @@
 .station-hero {
   background: #23271b;
   color: var(--cream);
-  scroll-margin-top: var(--cinematic-header-height);
+  scroll-margin-top: var(--site-header-height);
 }
 .station-stage {
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: stretch;
-  min-height: calc(100svh - var(--cinematic-header-height));
+  min-height: calc(100svh - var(--site-header-height));
   overflow: hidden;
 }
 .station-camera, .station-camera picture, .station-camera img,
@@ -77,7 +77,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .station-hero[data-entry="pending"] .station-copy > * { opacity: 0; }
-  .station-hero[data-entry="visible"] .station-copy > * { animation: station-copy-arrive 900ms var(--cinema-entry) both; }
+  .station-hero[data-entry="visible"] .station-copy > * { animation: station-copy-arrive 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
   .station-hero[data-entry="visible"] .station-copy h1 { animation-delay: 400ms; }
   .station-hero[data-entry="visible"] .station-copy .lead { animation-delay: 600ms; }
   .station-hero[data-entry="visible"] .station-copy .actions { animation-delay: 800ms; }
