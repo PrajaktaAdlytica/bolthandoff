@@ -1,20 +1,16 @@
 "use client";
 
 import gsap from "gsap";
-import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-gsap.registerPlugin(ScrollTrigger, CustomEase);
-const entryEase = CustomEase.create("cinemaEntry", "0.16,1,0.3,1");
-type ScrollRequest = number | { position: number; behavior: "smooth" };
+gsap.registerPlugin(ScrollTrigger);
 
-export function jumpToScroll(position: number, behavior: "instant" | "smooth" = "instant") {
-  const detail: ScrollRequest = behavior === "instant" ? position : { position, behavior };
-  const request = new CustomEvent<ScrollRequest>("bolt:jump", { cancelable: true, detail });
-  if (window.dispatchEvent(request)) window.scrollTo({ top: position, behavior });
+export function jumpToScroll(position: number) {
+  const request = new CustomEvent<number>("bolt:jump", { cancelable: true, detail: position });
+  if (window.dispatchEvent(request)) window.scrollTo({ top: position, behavior: "instant" });
 }
 
 export function ScrollMotion() {
@@ -58,14 +54,10 @@ export function ScrollMotion() {
       const lenis = new Lenis({ autoRaf: false, lerp: 0.115, smoothWheel: true, syncTouch: false, anchors: true });
       const tick = (time: number) => lenis.raf(time * 1000);
       const jump = (event: Event) => {
-        const request = event as CustomEvent<ScrollRequest>;
+        const request = event as CustomEvent<number>;
         request.preventDefault();
-        if (typeof request.detail === "number") {
-          lenis.scrollTo(request.detail, { immediate: true, force: true });
-          ScrollTrigger.update();
-        } else {
-          lenis.scrollTo(request.detail.position, { duration: 1.35, easing: entryEase, force: true });
-        }
+        lenis.scrollTo(request.detail, { immediate: true, force: true });
+        ScrollTrigger.update();
       };
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);

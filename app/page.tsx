@@ -2,7 +2,6 @@ import { ArrowRight, Asterisk, CircleDot, Fingerprint, LockKeyhole, Square, Tria
 import Link from "next/link";
 import { FixtureInspection } from "@/components/fixture-inspection";
 import { Hero } from "@/components/hero";
-import { HomeIntro } from "@/components/home-intro";
 import { HomeChoreography } from "@/components/home-choreography";
 import "./home-chapters.css";
 import "./fixture-inspection.css";
@@ -13,7 +12,6 @@ import { Workbench } from "@/components/workbench";
 
 export default function Home() {
   return <div id="home-chapters">
-    <HomeIntro />
     <Hero />
     <section className="section evidence-intro" aria-labelledby="evidence-title">
       <div className="record-ribbon" aria-hidden="true" />
