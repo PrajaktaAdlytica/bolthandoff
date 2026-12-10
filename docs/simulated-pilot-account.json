@@ -1,0 +1,13 @@
+{
+  "dataLabel": "DEMO · SIMULATED DATA",
+  "simulated": true,
+  "organization": "Example OEM Assembly Co.",
+  "buyer": {"name":"Priya Rao","role":"Assembly Quality Head"},
+  "dataOwner": {"name":"Mateo Lin","role":"Manufacturing Systems Owner"},
+  "reviewOwner": {"name":"Mara Sen","role":"Manufacturing Quality Engineer"},
+  "operator": {"name":"Jules Park","role":"Line Integration Supervisor"},
+  "baseline": "Existing tightening system, authorized source exports and specialist review",
+  "evaluationScope": "One line, 30 closed interruptions with known identities, two controllers and relevant station documents",
+  "stage": "Discovery",
+  "nextAction": "Identify representative closed cases, the scope approver and scoring rules with the named reviewer"
+}

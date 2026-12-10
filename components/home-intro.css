@@ -1,0 +1,59 @@
+.home-intro {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #0a0908;
+  overflow: hidden;
+}
+
+.home-intro-film video, .home-intro-end {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-intro-film {
+  position: relative;
+  width: min(100%, 1060px, calc(100svh * 1.43));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.home-intro-film video, .home-intro-end { object-fit: contain; }
+.home-intro-end { opacity: 0; pointer-events: none; transition: opacity 320ms var(--cinema-entry); }
+.home-intro-film[data-finished="true"] .home-intro-end { opacity: 1; }
+
+.home-intro-actions {
+  position: absolute;
+  right: clamp(24px, 4vw, 56px);
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font: 500 12px/1 ui-sans-serif, system-ui, sans-serif;
+}
+
+.home-intro-actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ffffff52;
+  border-radius: 100px;
+  background: #151511a8;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.home-intro-actions > *:hover { background: #151511e8; }
+.home-intro-actions > *:focus-visible { outline-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-intro { display: none; }
+}
