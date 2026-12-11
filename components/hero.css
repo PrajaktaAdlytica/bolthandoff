@@ -216,3 +216,19 @@
   .station-line-break { display: none; }
   .station-copy h1 { font-size: 40px; }
 }
+
+/* Keep the landing frame in view when a phone is held horizontally. */
+@media (max-width: 767px) and (orientation: landscape) {
+  .station-camera picture { inset: 0; height: 100%; mask-image: none; }
+  .station-camera img { object-position: 67% 64%; }
+  .station-shade {
+    background: linear-gradient(90deg, #202417f5, #22261bd9 40%, #25271c38 76%),
+                linear-gradient(0deg, #151810ed, transparent 32%);
+  }
+  .station-copy { padding: 16px 0; align-self: center; width: min(75%, 400px); }
+  .station-copy h1 { font-size: clamp(29px, 5.4vw, 38px); margin-bottom: 10px; }
+  .station-copy .eyebrow { margin-bottom: 8px; font-size: 9px; }
+  .station-copy .lead { font-size: 14px; margin-bottom: 14px; }
+  .station-copy .actions { gap: 6px; }
+  .station-copy .button { font-size: 12px; padding: 8px 12px; min-height: 40px; }
+}
