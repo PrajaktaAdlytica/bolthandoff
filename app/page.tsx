@@ -1,6 +1,7 @@
 import { ArrowRight, Asterisk, CircleDot, Fingerprint, LockKeyhole, Square, Triangle } from "lucide-react";
 import Link from "next/link";
 import { FixtureInspection } from "@/components/fixture-inspection";
+import { FoundingTeam } from "@/components/founding-team";
 import { Hero } from "@/components/hero";
 import { HomeChoreography } from "@/components/home-choreography";
 import "./home-chapters.css";
@@ -69,6 +70,7 @@ export default function Home() {
       <p className="eyebrow">Pricing and scope</p><h2 data-reveal>Start with a scoped evaluation.</h2><PricingCards />
       <div className="home-faq"><h3>Before you bring a case.</h3><FAQ limit={4} /></div>
     </div></section>
+    <FoundingTeam />
     <section className="section final-scene dark">
       <div className="final-photo" aria-hidden="true">
         <picture><source media="(max-width: 680px)" srcSet="/art/closing-mobile.jpg" /><img src="/art/closing.jpg" alt="" loading="lazy" width={1536} height={1024} /></picture>

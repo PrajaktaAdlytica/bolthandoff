@@ -84,7 +84,7 @@ export function Header() {
 const footerGroups = [
   { name: "Products", links: products.map(p => [p.name, `/products/${p.slug}/`]) },
   { name: "Explore", links: [["Platform", "/platform/"], ["Use cases", "/solutions/"], ["Pricing", "/pricing/"], ["Evaluation", "/results/"], ["Why change", "/why-change/"]] },
-  { name: "Company", links: [["About", "/about/"], ["Contact", "/contact/"], ["Resources", "/resources/"], ["Trust", "/trust/"], ["Sign in", "/sign-in/"]] },
+  { name: "Company", links: [["About", "/about/"], ["Team", "/team/"], ["Contact", "/contact/"], ["Resources", "/resources/"], ["Trust", "/trust/"], ["Sign in", "/sign-in/"]] },
 ];
 
 export function Footer() {

@@ -51,7 +51,7 @@ export const pages = [
   ["demo", "Simulated workbench"], ["request-demo", "Request a guided demo"], ["pilot", "Paid pilot"], ["pricing", "Pricing"],
   ["results", "Evaluation and feedback"], ["trust", "Trust"], ["resources", "Resources"],
   ["resources/annotated-controller-swap", "Annotated controller swap"], ["resources/market-comparison", "Market comparison"],
-  ["about", "About"], ["contact", "Contact"], ["privacy", "Privacy"], ["terms", "Terms"], ["sign-in", "Sign in"],
+  ["about", "About"], ["team", "Team"], ["contact", "Contact"], ["privacy", "Privacy"], ["terms", "Terms"], ["sign-in", "Sign in"],
   ...products.map(item => [`products/${item.slug}`, item.name]),
   ...useCases.map(item => [`solutions/${item.slug}`, item.name]),
 ] as const;

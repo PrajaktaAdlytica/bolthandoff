@@ -364,12 +364,25 @@ section[id] {scroll-margin-top:68px}
 .inner-section h2 {margin-bottom:17px;font-size:clamp(42px,4.75vw,70px)}
 .founding-team {border-top:1px solid var(--line)}
 .founding-team-heading {display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 28px;margin-bottom:clamp(22px,4vw,42px)}
-.founding-team-heading h2 {margin:0}
+.founding-team-heading :is(h1,h2) {margin:0}
 .founding-team-heading p {max-width:34ch;font-size:14px}
 .founding-team-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,34px);list-style:none;margin:0;padding:0}
-.founding-team-list li {min-width:0;border-bottom:1px solid var(--line)}
-.founding-team-list img {width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--oat);border-radius:var(--radius)}
+.founding-team-list li {min-width:0;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.founding-team-list li:target {border-bottom-color:var(--ink)}
+.founding-team-portrait {overflow:hidden;background:var(--oat);border-radius:var(--radius)}
+.founding-team-list img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .35s ease}
+.founding-team-card {display:block;position:relative;height:100%;padding-bottom:6px}
+.founding-team-card:is(:hover,:focus-visible) img {transform:scale(1.035)}
+.founding-team-arrow {position:absolute;right:0;bottom:12px;transition:transform .2s ease}
+.founding-team-card:is(:hover,:focus-visible) .founding-team-arrow {transform:translate(3px,-3px)}
 .founding-team-profile {padding:16px 0 20px}
+.founding-team-card .founding-team-profile {padding-right:26px}
+.founding-team-link {margin-top:26px}
+.founding-team li h2 {font-size:clamp(30px,3vw,47px)}
+@media (prefers-reduced-motion:reduce) {
+  .founding-team-card img,.founding-team-arrow {transition:none}
+  .founding-team-card:is(:hover,:focus-visible) :is(img,.founding-team-arrow) {transform:none}
+}
 .founding-team-profile h3 {font-size:clamp(30px,3vw,47px)}
 .founding-team-role {margin:7px 0;font-size:14px;font-weight:600}
 .founding-team-profile .muted {line-height:1.45}

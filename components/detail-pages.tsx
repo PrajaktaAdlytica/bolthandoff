@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircleAlert, FileText, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
+import { FoundingTeam } from "@/components/founding-team";
 import { Brand } from "@/components/branding";
 import { ButtonLink } from "@/components/site";
 import { Intake, SignInPreview } from "@/components/intake";
@@ -201,49 +202,9 @@ export function MarketPage() {
   return <><PageHead label="Market comparison" title="Start with the tools your team already uses." text="Atlas Copco documents tightening data collection, traces, sequence control and rework. The paid evaluation compares the same cases against your strongest current process." theme="bg-paper" /><Section><div className="detail-columns"><div><h2>Where the workflows overlap.</h2><p>ToolsNet 8 collects and analyzes tightening data and supports detailed result, trace and production analysis. Atlas Copco’s assembly system also documents guided sequence control and rework, with repair records linked to the production history.</p><p>BoltHandoff proposes joint-level reconstruction across an interruption before disposition. The retrospective tests whether it adds usable evidence on the same closed records.</p><ButtonLink href="/pilot/" variant="dark">Compare on your records</ButtonLink></div><div className="detail-block"><h3>Official sources</h3><ul className="source-links">{sources.map(source => <li key={source.href}><a href={source.href}>{source.name} <ArrowUpRight size={15} aria-hidden /></a></li>)}</ul></div></div></Section></>;
 }
 
-const foundingTeam = [
-  {
-    name: "Elena Marín",
-    role: "Founder · Product",
-    bio: "Shapes how assembly teams review interrupted tightening sequences and handoffs.",
-    image: "/art/team/elena-marin.webp",
-  },
-  {
-    name: "Marcus Reed",
-    role: "Engineering Lead",
-    bio: "Connects controller histories, timestamps and fixture maps to the original records.",
-    image: "/art/team/marcus-reed.webp",
-  },
-  {
-    name: "Rhea Mehta",
-    role: "Manufacturing Quality Lead",
-    bio: "Designs the review steps for unresolved joints and missing completion evidence.",
-    image: "/art/team/rhea-mehta.webp",
-  },
-];
-
 export function AboutPage() {
   return <><PageHead label="About BoltHandoff" title="Give quality engineers a shared record after a fastening interruption." text="BoltHandoff is a research-stage concept in Factory Quality & Changeovers. We’re inviting assembly quality leaders and tool integrators to evaluate it using closed, authorized cases." art={{src:"/art/controllers.jpg",alt:"Industrial controller couplers and a tooling plate"}} theme="bg-olive" /><Section><div className="detail-columns"><h2>Build from the source evidence.</h2><div className="prose"><p>Our mission is to make a controller handoff examinable. Compare the original histories, see what supports each proposed link, and keep the reviewer’s decision with the remaining gaps.</p><p>The initial pilot focuses on Interrupted Sequence. We’ll evaluate how well it works with the buyer’s authorized records and current workflow before expanding the supported cases.</p><ButtonLink href="/contact/" variant="dark">Talk about an evaluation</ButtonLink></div></div></Section>
-    <section className="inner-section founding-team bg-paper" id="founding-team" aria-labelledby="founding-team-title">
-      <div className="wrap">
-        <header className="founding-team-heading">
-          <h2 id="founding-team-title">Founding team</h2>
-          <p className="muted">Fictional profiles and AI-generated portraits for the BoltHandoff concept.</p>
-        </header>
-        <ul className="founding-team-list" role="list">
-          {foundingTeam.map(member => (
-            <li key={member.image}>
-              <img src={member.image} alt="" width={800} height={1000} loading="lazy" />
-              <div className="founding-team-profile">
-                <h3>{member.name}</h3>
-                <p className="founding-team-role">{member.role}</p>
-                <p className="muted">{member.bio}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <FoundingTeam />
   </>;
 }
 

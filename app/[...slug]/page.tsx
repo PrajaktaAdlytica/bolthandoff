@@ -1,6 +1,7 @@
 import "../route-cinema.css";
 import "../fixture-inspection.css";
 import type { Metadata } from "next";
+import { FoundingTeam } from "@/components/founding-team";
 import { notFound } from "next/navigation";
 import { pages, products, site, useCases } from "@/lib/content";
 import {
@@ -45,6 +46,7 @@ export default async function DetailPage({ params }: Props) {
     case "resources": return <ResourcesPage />;
     case "resources/annotated-controller-swap": return <AnnotatedPage />;
     case "resources/market-comparison": return <MarketPage />;
+    case "team": return <FoundingTeam full />;
     case "about": return <AboutPage />;
     case "contact": return <ContactPage />;
     case "privacy": return <LegalPage kind="privacy" />;
