@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, CornerDownRight } from "lucide-react";
+import { Aperture } from "@/components/aperture";
 import { ButtonLink } from "@/components/site";
 import { jumpToScroll } from "@/components/motion";
 import { site } from "@/lib/content";
@@ -126,6 +127,7 @@ export function Hero() {
           <img src="/art/station.jpg" alt="" fetchPriority="high" width="1536" height="1024" />
         </picture>
       </div>
+      <Aperture />
       <div className="station-shade" aria-hidden="true" />
       <div className="station-wash" aria-hidden="true" />
       <div className="station-floor-lines" aria-hidden="true" />

@@ -1,6 +1,5 @@
 import { ArrowRight, Asterisk, CircleDot, Fingerprint, LockKeyhole, Square, Triangle } from "lucide-react";
 import Link from "next/link";
-import { Aperture } from "@/components/aperture";
 import { FixtureInspection } from "@/components/fixture-inspection";
 import { FoundingTeam } from "@/components/founding-team";
 import { Hero } from "@/components/hero";
@@ -14,7 +13,6 @@ import { Workbench } from "@/components/workbench";
 
 export default function Home() {
   return <div id="home-chapters">
-    <Aperture />
     <Hero />
     <section className="section evidence-intro" aria-labelledby="evidence-title">
       <div className="record-ribbon" aria-hidden="true" />

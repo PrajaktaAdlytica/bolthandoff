@@ -8,6 +8,12 @@ import "./aperture.css";
 const landscape = { width: 1152, height: 720, x: 896, y: 573 };
 const portrait = { width: 1120, height: 1120 * 16 / 9, x: 976, y: 100 };
 
+const pullbackAt = 4.45;
+const markAt = 4.76;
+const revealAt = 5.28;
+const filmEnd = 7.2;
+const glideEnd = 8.12;
+
 function smoothStep(value: number) {
   const x = Math.max(0, Math.min(1, value));
   return x * x * (3 - 2 * x);
@@ -20,38 +26,47 @@ function cameraPath(video: HTMLVideoElement, photo: HTMLImageElement, mobile: bo
   const start = Math.max(innerWidth / crop.width, innerHeight / crop.height);
   const left = rect.left + (rect.width - 1536 * scale) * (mobile ? .96 : .67);
   const top = rect.top + (rect.height - 1024 * scale) * (mobile ? .65 : .64);
-  // On short displays the hero has no pinned zoom. Keep the shot full bleed
-  // and finish the extra travel on the photograph once it takes over.
-  const end = Math.max(scale, innerWidth / crop.width, mobile ? 0 : innerHeight / crop.height);
-  const halfWidth = (end * crop.width - innerWidth) / 2;
-  const halfHeight = (end * crop.height - innerHeight) / 2;
+  const cover = Math.max(scale, innerWidth / crop.width, mobile ? 0 : innerHeight / crop.height);
+  const halfWidth = (cover * crop.width - innerWidth) / 2;
+  const halfHeight = (cover * crop.height - innerHeight) / 2;
   const centerX = left + crop.x * scale;
   const centerY = top + crop.y * scale;
-  const dx = Math.max(-halfWidth, Math.min(halfWidth, centerX - innerWidth / 2));
-  const dy = mobile ? centerY - innerHeight / 2
-    : Math.max(-halfHeight, Math.min(halfHeight, centerY - innerHeight / 2));
+  const dx = centerX - innerWidth / 2;
+  const dy = centerY - innerHeight / 2;
+  const offsetX = Math.max(-halfWidth, Math.min(halfWidth, dx)) - dx;
+  const offsetY = mobile ? 0 : Math.max(-halfHeight, Math.min(halfHeight, dy)) - dy;
+  const parentScale = rect.width / photo.offsetWidth;
   video.style.width = crop.width * start + "px";
   video.style.height = crop.height * start + "px";
 
+  // Carry the same camera velocity through the final video frame. The film
+  // and the photograph share a pivot at the centre of the rendered crop.
+  function pose(time: number) {
+    const overscan = 1 - smoothStep((time - filmEnd) / (glideEnd - filmEnd));
+    const drift = 1 - smoothStep((time - 5.96) / (glideEnd - 5.96));
+    return {
+      zoom: 1 + (cover / scale - 1) * overscan + .18 * drift,
+      x: offsetX * overscan,
+      y: offsetY * overscan,
+    };
+  }
+
   function move(time: number) {
-    const progress = smoothStep((time - 4.45) / 2.73);
-    const zoom = 1 + progress * (end / start - 1);
-    video.style.transform = `translate3d(${dx * progress}px,${dy * progress}px,0) scale(${zoom})`;
+    const progress = smoothStep((time - pullbackAt) / (filmEnd - pullbackAt));
+    const camera = pose(time);
+    const zoom = 1 + progress * (camera.zoom * scale / start - 1);
+    const x = (dx + camera.x) * progress;
+    const y = (dy + camera.y) * progress;
+    video.style.transform = `translate3d(${x}px,${y}px,0) scale(${zoom})`;
   }
 
-  function settle() {
-    const x = innerWidth / 2 + dx - centerX;
-    const y = innerHeight / 2 + dy - centerY;
-    if (Math.hypot(x, y) < 1 && end === scale) return;
-    const parentScale = rect.width / photo.offsetWidth;
-    const origin = `${(centerX - rect.left) / parentScale}px ${(centerY - rect.top) / parentScale}px`;
-    return photo.animate([
-      { transformOrigin: origin, transform: `translate(${x / parentScale}px,${y / parentScale}px) scale(${end / scale})` },
-      { transformOrigin: origin, transform: "none" },
-    ], { delay: 370, duration: 940, fill: "backwards", easing: "cubic-bezier(.4,0,.18,1)" });
+  function glide(time: number) {
+    const { zoom, x, y } = pose(time);
+    photo.style.transformOrigin = `${(centerX - rect.left) / parentScale}px ${(centerY - rect.top) / parentScale}px`;
+    photo.style.transform = `translate3d(${x / parentScale}px,${y / parentScale}px,0) scale(${zoom})`;
   }
 
-  return { move, settle };
+  return { move, glide };
 }
 
 export function Aperture() {
@@ -79,17 +94,16 @@ export function Aperture() {
     const { signal } = listeners;
     let frame = 0;
     let watchdog = 0;
-    let arrival = 0;
     let lastTime = -1;
-    let settling: Animation | undefined;
     let path = cameraPath(video, photo, phone.matches);
 
+    const photoStyle = photo.style;
     function stop() {
       listeners.abort();
-      settling?.cancel();
+      photoStyle.removeProperty("transform");
+      photoStyle.removeProperty("transform-origin");
       cancelAnimationFrame(frame);
       clearTimeout(watchdog);
-      clearTimeout(arrival);
     }
 
     function finish() {
@@ -105,16 +119,19 @@ export function Aperture() {
     }
 
     const align = () => {
-      if (screen.dataset.phase === "landing") return;
+      if (screen.dataset.phase === "landing") return finish();
       path = cameraPath(video, photo, phone.matches);
       path.move(video.currentTime);
     };
     const draw = () => {
       const time = video.currentTime;
       if (time !== lastTime && !video.seeking) {
-        if (lastTime < 4.45 && time >= 4.45) align();
-        if (time >= 4.45) path.move(time);
-        if (time >= 5.85 && lastTime < 5.85) screen.dataset.phase = "mark";
+        if (time >= pullbackAt) {
+          if (lastTime < pullbackAt) align();
+          else path.move(time);
+        }
+        if (time >= markAt && lastTime < markAt) screen.dataset.phase = "mark";
+        if (time >= revealAt && lastTime < revealAt) screen.dataset.phase = "reveal";
         lastTime = time;
       }
       frame = requestAnimationFrame(draw);
@@ -123,15 +140,23 @@ export function Aperture() {
     const land = () => {
       cancelAnimationFrame(frame);
       clearTimeout(watchdog);
-      path.move(video.duration);
-      settling = path.settle();
+      const end = video.duration;
+      path.move(end);
+      path.glide(end);
       screen.dataset.phase = "landing";
-      document.body.dataset.aperturePlayed = "true";
-      arrival = window.setTimeout(finish, 1650);
+      const started = performance.now();
+      const glide = (now: number) => {
+        const time = end + (now - started) / 1000;
+        if (time >= glideEnd) return finish();
+        path.move(time);
+        path.glide(time);
+        frame = requestAnimationFrame(glide);
+      };
+      frame = requestAnimationFrame(glide);
     };
 
-    const skip = () => {
-      if (screen.dataset.phase === "landing") return;
+    const skip = (event: Event) => {
+      if (screen.dataset.phase === "landing" && event.type === "pointerdown") return;
       finish();
     };
     for (const event of ["pointerdown", "wheel", "keydown", "scroll", "focusin", "pagehide"]) {

@@ -1,19 +1,25 @@
 .aperture { display: none; }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* The movie shares the hero's camera plane. Let it extend behind the
+     transparent header until the navigation has come into view. */
+  .station-stage:has(.aperture) {
+    overflow: visible;
+    clip-path: inset(calc(-2px - var(--site-header-height)) 0 0);
+  }
   .aperture {
     display: grid;
-    position: fixed;
-    inset: 0;
-    z-index: 19;
+    position: absolute;
+    inset: calc(-1px - var(--site-header-height)) 0 auto;
+    height: calc(100dvh + 2px);
+    z-index: -5;
     place-items: center;
     grid-template: 100% / 100%;
     overflow: hidden;
     background: #151009 url("/art/aperture.jpg") center / cover no-repeat;
-    cursor: pointer;
     animation: opening-failsafe 0s 12s forwards;
   }
-  .aperture[data-playing] { background: #23271b; }
+  .aperture[data-playing] { background: #23271b; animation: none; }
   .aperture video {
     display: block;
     max-width: none;
@@ -25,23 +31,22 @@
   .aperture:not([data-playing]) video { opacity: 0; }
   .aperture[data-phase="landing"] {
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 680ms ease-in-out;
+    transition: opacity 320ms ease-in-out;
   }
 
   body:has(.aperture) .site-header {
-    transition: background-color 600ms, border-color 600ms, backdrop-filter 600ms;
+    transition: background-color 580ms, border-color 580ms, backdrop-filter 580ms;
   }
-  body:has(.aperture:not([data-phase="landing"])) .site-header {
+  body:has(.aperture:is(:not([data-phase]), [data-phase="mark"])) .site-header {
     pointer-events: none;
     background: transparent;
     border-color: transparent;
     backdrop-filter: none;
   }
   body:has(.aperture) .header-inner > * {
-    transition: opacity 550ms, transform 700ms cubic-bezier(.16,1,.3,1), clip-path 660ms cubic-bezier(.16,1,.3,1);
+    transition: opacity 520ms, transform 680ms cubic-bezier(.16,1,.3,1), clip-path 660ms cubic-bezier(.16,1,.3,1);
   }
-  body:has(.aperture:not([data-phase="landing"])) .header-inner > * {
+  body:has(.aperture:is(:not([data-phase]), [data-phase="mark"])) .header-inner > * {
     opacity: 0;
     transform: translateY(-9px);
   }
@@ -52,17 +57,42 @@
     transform: translateY(0);
     opacity: 1;
   }
-  body:has(.aperture[data-phase="landing"]) .header-inner > :not(.brand) { transition-delay: 210ms; }
-  body:has(.aperture[data-phase="landing"]) .header-inner .header-actions { transition-delay: 300ms; }
+  body:has(.aperture) .header-inner > :not(.brand) { transition-delay: 140ms; }
+  body:has(.aperture) .header-inner .header-actions { transition-delay: 220ms; }
 
-  #home-chapters:has(.aperture:not([data-phase="landing"])) :is(.station-copy > *, .station-footer, .station-light) {
+  .station-stage:has(.aperture) .station-shade { transition: opacity 820ms ease-in-out; }
+  /* Once the film has introduced these controls, the standard page-load
+     animation must not replay when React removes the video. */
+  body[data-aperture-played] .station-hero .station-stage .station-copy .actions,
+  body[data-aperture-played] .station-stage .station-light,
+  .station-stage:has(.aperture) .station-light { animation: none; }
+  .station-stage:has(.aperture:not([data-phase])) .station-shade { opacity: 0; }
+  .station-stage:has(.aperture[data-phase="mark"]) .station-shade { opacity: .28; }
+  .station-stage:has(.aperture:is(:not([data-phase]), [data-phase="mark"]))
+    :is(.station-copy > *, .station-footer) {
     animation: none;
     opacity: 0;
+    pointer-events: none;
   }
-  #home-chapters:has(.aperture[data-phase="landing"]) .station-footer {
-    animation: opening-footer 600ms 850ms both;
+
+  .station-stage:has(.aperture:is([data-phase="reveal"], [data-phase="landing"])) {
+    .station-copy > * { animation-duration: 820ms; }
+    .station-copy .eyebrow { animation-delay: 260ms; }
+    .station-copy h1 { animation-delay: 480ms; }
+    .station-copy .lead { animation-delay: 760ms; }
+    .station-copy .actions { animation: none; }
+    .station-copy .button { animation: opening-button 720ms cubic-bezier(.16,1,.3,1) 980ms backwards; }
+    .station-copy .button + .button { animation-delay: 1110ms; }
+    .station-footer { animation: opening-footer 650ms 1330ms backwards; }
   }
-  @keyframes opening-footer { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes opening-button {
+    from { opacity: 0; transform: translateY(20px); pointer-events: none; }
+    to { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  }
+  @keyframes opening-footer {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   @keyframes opening-failsafe { to { visibility: hidden; } }
 }
 @media (max-width:767px) and (orientation:portrait) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
