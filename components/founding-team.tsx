@@ -31,7 +31,6 @@ export function FoundingTeam({ full = false }: { full?: boolean }) {
       <div className="wrap">
         <header className="founding-team-heading">
           {full ? <h1 id="founding-team-title">The people behind BoltHandoff.</h1> : <h2 id="founding-team-title">Founding team</h2>}
-          <p className="muted">Fictional profiles and AI-generated portraits for the BoltHandoff concept.</p>
         </header>
         <ul className="founding-team-list" role="list">
           {foundingTeam.map(member => {
